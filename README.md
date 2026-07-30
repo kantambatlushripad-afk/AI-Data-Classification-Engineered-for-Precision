@@ -401,11 +401,11 @@ If you found this project useful:
 
 # 📬 Contact
 
-**GitHub:** https://github.com/yourusername
+GitHub: https://github.com/kantambatlushripad-afk
 
-**LinkedIn:** https://linkedin.com/in/your-profile
+LinkedIn: https://www.linkedin.com/in/shripad-kantambatlu-1ab8bb30a/
 
-**Email:** your-email@example.com
+Email: kantambatlushripad@gmail.com
 
 ---
 
