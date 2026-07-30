@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Data Classification Platform | Supervised Machine Learning SaaS</title>
+  <meta name="description" content="Next-generation AI Data Classification platform powered by Supervised Learning. Train, evaluate, analyze and predict ML models with an Apple/Stripe level futuristic UI/UX interface.">
+
+  <!-- Remix Icon CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Custom Cursor Followers -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Background Neural Network Canvas & Aurora Mesh -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="aurora-bg">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- ==========================================================================
+     LOADING SCREEN
+     ========================================================================== -->
+  <div id="loader-screen">
+    <div class="loader-content">
+      <div class="loader-brain-container">
+        <div class="loader-ring"></div>
+        <div class="loader-ring-inner"></div>
+        <div class="loader-core-icon">
+          <i class="ri-cpu-line"></i>
+        </div>
+      </div>
+      <h2 class="loader-title">NEURAL CLASSIFIER AI</h2>
+      <p class="loader-subtitle">Initializing Supervised Machine Learning Engine...</p>
+      <div class="loader-progress-bar-container">
+        <div class="loader-progress-bar" id="loader-progress-bar"></div>
+      </div>
+      <div class="loader-meta">
+        <span>STATUS: LOADING MODEL DEPS</span>
+        <span id="loader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     STICKY GLASS NAVIGATION
+     ========================================================================== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">
+        <div class="brand-icon">
+          <i class="ri-brain-line"></i>
+        </div>
+        <span>CLASSIFY<span style="color: var(--accent-cyan);">.AI</span></span>
+      </a>
+
+      <ul class="nav-links" style="margin-left: 2.5rem;">
+        <li class="nav-link-item"><a href="#hero" class="active"><i class="ri-home-4-line"></i> Home</a></li>
+        <li class="nav-link-item"><a href="#features"><i class="ri-grid-fill"></i> Features</a></li>
+        <li class="nav-link-item"><a href="#workflow"><i class="ri-node-tree"></i> Workflow</a></li>
+        <li class="nav-link-item"><a href="#algorithms"><i class="ri-functions"></i> Algorithms</a></li>
+        <li class="nav-link-item"><a href="#dataset"><i class="ri-database-2-line"></i> Dataset</a></li>
+        <li class="nav-link-item"><a href="#training"><i class="ri-cpu-line"></i> Studio</a></li>
+        <li class="nav-link-item"><a href="#prediction"><i class="ri-magic-line"></i> Predict</a></li>
+        <li class="nav-link-item"><a href="#analytics"><i class="ri-bar-chart-box-line"></i> Analytics</a></li>
+        <li class="nav-link-item"><a href="#documentation"><i class="ri-book-read-line"></i> Docs</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="cmd-badge" id="cmd-trigger-badge" title="Open Command Palette (Ctrl+K)">
+          <i class="ri-command-line"></i>
+          <span>Cmd K</span>
+        </div>
+
+        <button class="btn-icon" id="sound-toggle-btn" title="Toggle Sound Effects">
+          <i class="ri-volume-up-line"></i>
+        </button>
+
+        <button class="btn-icon" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="ri-sun-line"></i>
+        </button>
+
+        <a href="#training" class="btn-primary">
+          <span>Start Training</span>
+          <i class="ri-arrow-right-line"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+     HERO SECTION
+     ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text-content">
+          <div class="badge-tag">
+            <i class="ri-sparkles-fill"></i>
+            <span>SUPERVISED LEARNING PLATFORM V2.5</span>
+          </div>
+
+          <h1 class="hero-title">
+            AI Data Classification <br>
+            <span class="text-gradient">Engineered for Precision</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Train, Analyze, Predict, and Visualize Machine Learning Models with an elegant next-generation enterprise interface inspired by Apple, OpenAI, and Stripe.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#training" class="btn-primary" style="padding: 0.85rem 1.8rem; font-size: 1rem;">
+              <i class="ri-rocket-line"></i>
+              <span>Start Model Training</span>
+            </a>
+
+            <a href="#analytics" class="btn-secondary" style="padding: 0.85rem 1.8rem; font-size: 1rem;">
+              <i class="ri-pie-chart-line"></i>
+              <span>Explore Analytics</span>
+            </a>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <i class="ri-checkbox-circle-fill" style="color: var(--accent-emerald);"></i>
+              <span>No-Code Training</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <i class="ri-checkbox-circle-fill" style="color: var(--accent-emerald);"></i>
+              <span>Real-Time Epoch Logs</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <i class="ri-checkbox-circle-fill" style="color: var(--accent-emerald);"></i>
+              <span>Instant Export</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-container">
+          <!-- Floating Badge 1 -->
+          <div class="floating-badge badge-1">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center; color:#10b981;">
+              <i class="ri-shield-check-line"></i>
+            </div>
+            <div>
+              <div style="font-family: var(--font-mono); font-weight:700; font-size:0.9rem; color:#fff;">98.4% Accuracy</div>
+              <div style="font-size:0.75rem; color: var(--text-secondary);">Random Forest Ensemble</div>
+            </div>
+          </div>
+
+          <!-- Floating Badge 2 -->
+          <div class="floating-badge badge-2">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(59,130,246,0.2); display:flex; align-items:center; justify-content:center; color:#3b82f6;">
+              <i class="ri-pulse-line"></i>
+            </div>
+            <div>
+              <div style="font-family: var(--font-mono); font-weight:700; font-size:0.9rem; color:#fff;">Real-Time Inference</div>
+              <div style="font-size:0.75rem; color: var(--text-secondary);">&lt; 12ms Latency</div>
+            </div>
+          </div>
+
+          <!-- Card Preview -->
+          <div class="hero-card-preview">
+            <div class="preview-header">
+              <div class="preview-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span style="font-family: var(--font-mono); font-size:0.8rem; color: var(--text-muted);">classifier_core.py</span>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.9rem; font-weight: 600;">Epoch 25/25 Training Progress</span>
+                <span style="font-family: var(--font-mono); color: var(--accent-emerald);">100%</span>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                <div style="height: 100%; width: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+              <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-sm);">
+                <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Loss Function</div>
+                <div style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: #ef4444;">0.0412</div>
+              </div>
+              <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-sm);">
+                <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">F1-Score</div>
+                <div style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: #10b981;">0.978</div>
+              </div>
+            </div>
+
+            <div style="background: #020617; border-radius: var(--radius-sm); padding: 0.8rem; font-family: var(--font-mono); font-size: 0.75rem; color: #38bdf8;">
+              <div>&gt; model.fit(X_train, y_train)</div>
+              <div>&gt; [SUCCESS] Model convergence reached.</div>
+              <div>&gt; Saved weights: classifier_v2.pkl</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     LIVE AI STATS BAR
+     ========================================================================== -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-number">12,450+</div>
+          <div class="stat-label">Models Trained</div>
+        </div>
+        <div>
+          <div class="stat-number">98.6%</div>
+          <div class="stat-label">Max Accuracy</div>
+        </div>
+        <div>
+          <div class="stat-number">6</div>
+          <div class="stat-label">Supported Algorithms</div>
+        </div>
+        <div>
+          <div class="stat-number">500K+</div>
+          <div class="stat-label">Predictions Generated</div>
+        </div>
+        <div>
+          <div class="stat-number">&lt; 15ms</div>
+          <div class="stat-label">Avg Inference Speed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     FEATURES GRID
+     ========================================================================== -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">ENTERPRISE CAPABILITIES</div>
+        <h2 class="section-title">Designed for Modern ML Engineers</h2>
+        <p class="section-subtitle">Everything you need to preprocess data, train robust classification models, analyze metrics, and deploy live predictions.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-upload-cloud-line"></i></div>
+          <h3 class="card-title">Dataset Drag & Drop</h3>
+          <p class="card-desc">Upload custom CSV files or experiment instantly with benchmark datasets like Iris, Breast Cancer, and Wine Quality.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-filter-3-line"></i></div>
+          <h3 class="card-title">Automated Data Cleaning</h3>
+          <p class="card-desc">Detect missing values, inspect data types, auto-normalize numerical features using Min-Max scaling.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-cpu-line"></i></div>
+          <h3 class="card-title">Hyperparameter Tuning</h3>
+          <p class="card-desc">Fine-tune Epoch count, Learning Rate, Tree Depth, and Train/Test split ratio with interactive visual sliders.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-pulse-line"></i></div>
+          <h3 class="card-title">Live Training Console</h3>
+          <p class="card-desc">Stream step-by-step epoch logs, loss reduction curves, and accuracy updates in real time with Audio FX feedback.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-grid-line"></i></div>
+          <h3 class="card-title">Confusion Matrix Heatmap</h3>
+          <p class="card-desc">Interactive N x N classification breakdown visualizing True Positives, False Positives, and misclassifications.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-line-chart-line"></i></div>
+          <h3 class="card-title">ROC & AUC Curves</h3>
+          <p class="card-desc">Evaluate True Positive Rate vs False Positive Rate curves with automated Area Under Curve (AUC) calculations.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-equalizer-line"></i></div>
+          <h3 class="card-title">Feature Importance Analysis</h3>
+          <p class="card-desc">Discover key predictor variables contributing most significantly to your model's target classification decision.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-radar-line"></i></div>
+          <h3 class="card-title">Model Comparison Radar</h3>
+          <p class="card-desc">Compare Random Forest, SVM, Decision Tree, and Logistic Regression on a multi-axis radar chart.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="ri-magic-line"></i></div>
+          <h3 class="card-title">Live Inference Studio</h3>
+          <p class="card-desc">Input custom feature parameters and receive instant predicted target classes with probability distribution gauges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     HOW IT WORKS TIMELINE
+     ========================================================================== -->
+  <section id="workflow" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">STEP-BY-STEP WORKFLOW</div>
+        <h2 class="section-title">How Data Classification Works</h2>
+        <p class="section-subtitle">From raw CSV dataset to production-grade model inference in six seamless steps.</p>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="step-number">STEP 01</div>
+            <h3 class="card-title">Dataset Upload & Ingestion</h3>
+            <p class="card-desc">Upload your raw structured CSV file or select a preloaded benchmark dataset. Inspect features, target variables, and class distributions.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="step-number">STEP 02</div>
+            <h3 class="card-title">Preprocessing & Feature Scaling</h3>
+            <p class="card-desc">Auto-clean null values, scale continuous numeric features with Min-Max normalization, and separate target labels.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="step-number">STEP 03</div>
+            <h3 class="card-title">Train / Test Dataset Split</h3>
+            <p class="card-desc">Divide the dataset into independent Training (80%) and Validation (20%) sets to ensure unbiased metric evaluation.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="step-number">STEP 04</div>
+            <h3 class="card-title">Model Selection & Supervised Training</h3>
+            <p class="card-desc">Choose your classifier (Random Forest, SVM, Logistic Regression, etc.), configure hyperparameters, and execute training iterations.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="step-number">STEP 05</div>
+            <h3 class="card-title">Model Evaluation & Metrics Analysis</h3>
+            <p class="card-desc">Analyze Accuracy %, Precision, Recall, F1 Score, Confusion Matrix heatmaps, and ROC curves on the test split.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="step-number">STEP 06</div>
+            <h3 class="card-title">Real-Time Inference & Deployment</h3>
+            <p class="card-desc">Input novel sample inputs into the prediction studio to get instant predicted target classes with confidence probability scores.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     SUPPORTED ALGORITHMS
+     ========================================================================== -->
+  <section id="algorithms">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">MACHINE LEARNING ALGORITHMS</div>
+        <h2 class="section-title">Supported Classification Models</h2>
+        <p class="section-subtitle">Explore key supervised learning classifiers, mathematical foundations, and performance trade-offs.</p>
+      </div>
+
+      <div class="algo-tabs">
+        <button class="algo-tab-btn active" data-algo="forest">Random Forest</button>
+        <button class="algo-tab-btn" data-algo="svm">SVM (RBF Kernel)</button>
+        <button class="algo-tab-btn" data-algo="logistic">Logistic Regression</button>
+        <button class="algo-tab-btn" data-algo="tree">Decision Tree</button>
+        <button class="algo-tab-btn" data-algo="knn">K-Nearest Neighbors</button>
+        <button class="algo-tab-btn" data-algo="bayes">Naive Bayes</button>
+      </div>
+
+      <div class="algo-detail-card">
+        <div class="algo-info">
+          <h3 id="algo-detail-title">Random Forest Classifier</h3>
+          <div class="algo-tags">
+            <span class="algo-tag">Ensemble Learning</span>
+            <span class="algo-tag">Bagging</span>
+            <span class="algo-tag">Non-Linear</span>
+          </div>
+          <p id="algo-detail-desc" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
+            Ensemble of decorrelated decision trees built via bootstrap aggregation. Achieves exceptional accuracy on complex tabular data without overfitting.
+          </p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Average Accuracy</div>
+              <div style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--accent-emerald);" id="algo-detail-acc">96 - 99%</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Training Complexity</div>
+              <div style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--accent-cyan);">O(M · N log N)</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <strong style="color: var(--accent-emerald);">Advantages:</strong>
+            <p id="algo-detail-pros" style="font-size: 0.9rem; color: var(--text-secondary);">State-of-the-art accuracy, handles missing values, built-in feature importance.</p>
+          </div>
+
+          <div>
+            <strong style="color: var(--accent-rose);">Disadvantages:</strong>
+            <p id="algo-detail-cons" style="font-size: 0.9rem; color: var(--text-secondary);">Slightly higher latency than linear models, larger memory footprint.</p>
+          </div>
+        </div>
+
+        <div class="algo-graph-box">
+          <canvas id="chart-model-radar"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     DATASET WORKSPACE
+     ========================================================================== -->
+  <section id="dataset">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">DATA WORKSPACE</div>
+        <h2 class="section-title">Dataset Inspection & Preview</h2>
+        <p class="section-subtitle">Load pre-cleaned benchmark datasets or upload your custom CSV file for classification.</p>
+      </div>
+
+      <!-- Hidden CSV file input lives OUTSIDE the dropzone so it survives innerHTML replacement -->
+      <input type="file" id="dataset-upload-input" accept=".csv" style="display: none;">
+
+      <div class="workspace-card">
+        <div class="sample-datasets-bar">
+          <span style="font-weight: 600; font-size: 0.9rem; color: var(--text-secondary);">Benchmark Datasets:</span>
+          <button class="sample-btn active" data-ds="iris">Iris Flower</button>
+          <button class="sample-btn" data-ds="cancer">Breast Cancer</button>
+          <button class="sample-btn" data-ds="wine">Wine Quality</button>
+          <button class="sample-btn" data-ds="churn">Customer Churn</button>
+        </div>
+
+        <div class="dataset-uploader-box" id="dataset-dropzone">
+          <i class="ri-upload-cloud-2-line" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 0.5rem; display: block;"></i>
+          <h4 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.3rem;">Drag & Drop Custom CSV Dataset Here</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Supports comma-separated CSV files up to 10MB. Last column is auto-assigned as target label.</p>
+          <p style="font-size: 0.8rem; color: var(--accent-blue); margin-top: 0.4rem;">Click anywhere here or drag a .csv file</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">TOTAL ROWS</div>
+            <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700;" id="stat-rows">150</div>
+          </div>
+          <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">COLUMNS</div>
+            <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700;" id="stat-cols">5</div>
+          </div>
+          <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">TARGET COLUMN</div>
+            <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--accent-cyan);" id="stat-target">Species</div>
+          </div>
+          <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">MISSING VALUES</div>
+            <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--accent-emerald);" id="stat-missing">0 (Clean)</div>
+          </div>
+        </div>
+
+        <!-- Table Toolbar -->
+        <div class="table-toolbar">
+          <div class="search-input-box">
+            <i class="ri-search-line"></i>
+            <input type="text" placeholder="Search rows in table...">
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">Showing first 15 rows preview</div>
+        </div>
+
+        <!-- Interactive Table -->
+        <div class="data-table-container">
+          <table class="custom-table">
+            <thead>
+              <tr id="table-head-tr">
+                <th>SepalLengthCm</th>
+                <th>SepalWidthCm</th>
+                <th>PetalLengthCm</th>
+                <th>PetalWidthCm</th>
+                <th>Species (Target)</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-trs">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     MODEL TRAINING STUDIO
+     ========================================================================== -->
+  <section id="training">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">INTERACTIVE STUDIO</div>
+        <h2 class="section-title">Model Training Dashboard</h2>
+        <p class="section-subtitle">Configure model hyperparameters, trigger supervised training, and monitor live epoch metrics.</p>
+      </div>
+
+      <div class="training-grid">
+        <div class="training-controls">
+          <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1.5rem;">Hyperparameters</h3>
+
+          <div class="control-group">
+            <label>Select Classifier Algorithm</label>
+            <select class="control-select" id="select-algorithm">
+              <option value="forest">Random Forest Classifier</option>
+              <option value="svm">Support Vector Machine (SVM)</option>
+              <option value="logistic">Logistic Regression</option>
+              <option value="tree">Decision Tree Classifier</option>
+              <option value="knn">K-Nearest Neighbors (KNN)</option>
+              <option value="bayes">Naive Bayes Classifier</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Training Epochs: <span id="val-epochs" style="color: var(--accent-blue);">25</span></label>
+            <input type="range" min="10" max="50" value="25" class="control-range" id="param-epochs" oninput="document.getElementById('val-epochs').innerText = this.value">
+          </div>
+
+          <div class="control-group">
+            <label>Learning Rate (lr): <span id="val-lr" style="color: var(--accent-purple);">0.05</span></label>
+            <input type="range" min="0.01" max="0.2" step="0.01" value="0.05" class="control-range" id="param-lr" oninput="document.getElementById('val-lr').innerText = this.value">
+          </div>
+
+          <div class="control-group">
+            <label>Train / Test Split Ratio: <span id="val-split" style="color: var(--accent-cyan);">80% Train / 20% Test</span></label>
+            <input type="range" min="0.6" max="0.9" step="0.05" value="0.8" class="control-range" id="param-split" oninput="document.getElementById('val-split').innerText = `${Math.round(this.value * 100)}% Train / ${Math.round((1 - this.value) * 100)}% Test`">
+          </div>
+
+          <button class="btn-primary" id="start-training-btn" style="width: 100%; justify-content: center; margin-top: 1rem;">
+            <i class="ri-play-fill"></i>
+            <span>Execute Model Training</span>
+          </button>
+
+          <div class="console-box" id="training-console">
+            <div class="console-line">&gt; Ready for model training...</div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 class="card-title">Live Loss & Accuracy Chart</h3>
+            <span class="badge-tag" style="margin:0;"><i class="ri-pulse-line"></i> Real-time</span>
+          </div>
+
+          <div style="height: 320px; position: relative;">
+            <canvas id="chart-training-live"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     PREDICTION PAGE
+     ========================================================================== -->
+  <section id="prediction">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">REAL-TIME INFERENCE</div>
+        <h2 class="section-title">Live Prediction Hub</h2>
+        <p class="section-subtitle">Input custom feature measurements to compute real-time target class probabilities.</p>
+      </div>
+
+      <div class="prediction-card">
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1.5rem;">Input Feature Parameters</h3>
+          <div class="form-inputs-grid" id="prediction-inputs-form">
+            <!-- Auto generated inputs -->
+          </div>
+
+          <button class="btn-primary" id="run-predict-btn" style="width: 100%; justify-content: center; margin-top: 2rem;">
+            <i class="ri-magic-line"></i>
+            <span>Run Prediction Inference</span>
+          </button>
+        </div>
+
+        <div class="prediction-result-display">
+          <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">PREDICTED TARGET CLASS</div>
+          <div class="result-class-name" id="result-class">Setosa</div>
+          <div class="badge-tag" id="result-confidence" style="margin-bottom: 1.5rem;">98.5% Confidence</div>
+
+          <div style="width: 100%; text-align: left;">
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem; font-weight: 600;">Class Probability Distribution:</div>
+            <div id="result-probabilities-breakdown">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     ANALYTICS DASHBOARD
+     ========================================================================== -->
+  <section id="analytics">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">ENTERPRISE ANALYTICS</div>
+        <h2 class="section-title">Evaluation & Metrics Dashboard</h2>
+        <p class="section-subtitle">In-depth statistical validation of your model's classification performance.</p>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); display:flex; align-items:center; justify-content:center; color:#10b981; font-size:1.4rem;">
+            <i class="ri-checkbox-circle-line"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Accuracy</div>
+            <div class="metric-val" style="color: #10b981;" id="metric-val-accuracy">96.4%</div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); display:flex; align-items:center; justify-content:center; color:#3b82f6; font-size:1.4rem;">
+            <i class="ri-target-line"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Precision</div>
+            <div class="metric-val" style="color: #3b82f6;" id="metric-val-precision">0.962</div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.3); display:flex; align-items:center; justify-content:center; color:#8b5cf6; font-size:1.4rem;">
+            <i class="ri-restart-line"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Recall</div>
+            <div class="metric-val" style="color: #8b5cf6;" id="metric-val-recall">0.965</div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3); display:flex; align-items:center; justify-content:center; color:#06b6d4; font-size:1.4rem;">
+            <i class="ri-award-line"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">F1-Score</div>
+            <div class="metric-val" style="color: #06b6d4;" id="metric-val-f1">0.963</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4 style="font-family: var(--font-heading); margin-bottom: 1rem;">Confusion Matrix Heatmap</h4>
+          <canvas id="canvas-confusion-matrix"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h4 style="font-family: var(--font-heading); margin-bottom: 1rem;">ROC Curve & AUC Score</h4>
+          <canvas id="chart-roc"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4 style="font-family: var(--font-heading); margin-bottom: 1rem;">Feature Importances</h4>
+          <canvas id="chart-feature-importance"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h4 style="font-family: var(--font-heading); margin-bottom: 1rem;">2D Feature Scatter Plot</h4>
+          <canvas id="chart-scatter"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     DOCUMENTATION
+     ========================================================================== -->
+  <section id="documentation" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">KNOWLEDGE BASE</div>
+        <h2 class="section-title">Comprehensive Documentation</h2>
+        <p class="section-subtitle">Mathematical formulations, algorithm selection guides, and metric definitions.</p>
+      </div>
+
+      <div class="glass-card" style="max-width: 900px; margin: 0 auto;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem;">1. What is Supervised Classification?</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
+          Supervised classification is a machine learning technique where an algorithm learns a mapping function 
+          <code style="font-family: var(--font-mono); color: var(--accent-cyan);">Y = f(X)</code> from input feature vectors 
+          <code style="font-family: var(--font-mono);">X</code> to categorical target labels <code style="font-family: var(--font-mono);">Y</code>. 
+          Unlike regression which predicts continuous values, classification assigns instances to discrete classes.
+        </p>
+
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem;">2. Key Metric Formulations</h3>
+        <div style="background: #020617; padding: 1.2rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85rem; color: #38bdf8; margin-bottom: 1.5rem;">
+          <div>• Accuracy  = (TP + TN) / (TP + TN + FP + FN)</div>
+          <div>• Precision = TP / (TP + FP)</div>
+          <div>• Recall    = TP / (TP + FN)</div>
+          <div>• F1-Score  = 2 * (Precision * Recall) / (Precision + Recall)</div>
+        </div>
+
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem;">3. Algorithm Decision Tree Guide</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.8; margin-left: 1.5rem;">
+          <li>Use <strong>Logistic Regression</strong> when you need ultra-fast inference and high model interpretability on linear datasets.</li>
+          <li>Use <strong>Random Forest</strong> when working with complex non-linear tabular data with potential missing values.</li>
+          <li>Use <strong>Support Vector Machine (SVM)</strong> when training in high-dimensional feature spaces with clear margin boundaries.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     PROJECT SHOWCASE & TECH STACK
+     ========================================================================== -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge-tag">SYSTEM ARCHITECTURE</div>
+        <h2 class="section-title">Technology Stack & Implementation</h2>
+        <p class="section-subtitle">Built with enterprise standards using modern front-end web technologies and Scikit-learn architecture.</p>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
+        <span class="badge-tag" style="font-size: 0.9rem; padding: 0.5rem 1.2rem;"><i class="ri-html5-fill"></i> HTML5 & CSS3</span>
+        <span class="badge-tag" style="font-size: 0.9rem; padding: 0.5rem 1.2rem;"><i class="ri-javascript-fill"></i> Vanilla JS (ES6+)</span>
+        <span class="badge-tag" style="font-size: 0.9rem; padding: 0.5rem 1.2rem;"><i class="ri-bar-chart-fill"></i> Chart.js</span>
+        <span class="badge-tag" style="font-size: 0.9rem; padding: 0.5rem 1.2rem;"><i class="ri-cpu-line"></i> Web Audio API</span>
+        <span class="badge-tag" style="font-size: 0.9rem; padding: 0.5rem 1.2rem;"><i class="ri-terminal-box-fill"></i> Scikit-Learn (Backend Spec)</span>
+      </div>
+
+      <div class="glass-card" style="text-align: center; padding: 3rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1rem;">Ready to Classify Your Datasets?</h3>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+          Experience world-class AI model training directly inside your browser. No installation or complex setup required.
+        </p>
+        <a href="#training" class="btn-primary" style="padding: 0.85rem 2rem; font-size: 1rem;">
+          <span>Launch Model Training Studio</span>
+          <i class="ri-arrow-right-line"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     FLOATING AI ASSISTANT
+     ========================================================================== -->
+  <div class="ai-assistant-widget">
+    <!-- Chat Window -->
+    <div class="ai-chat-window" id="ai-chat-window">
+      <div class="chat-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--gradient-primary); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.9rem;">
+            <i class="ri-robot-line"></i>
+          </div>
+          <span style="font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem;">AI Assistant</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button id="voice-toggle-btn" style="background:none; border:none; color: var(--text-muted); cursor:pointer;" title="Toggle Speech Output">
+            <i class="ri-volume-up-line"></i>
+          </button>
+          <button id="close-chat-btn" style="background:none; border:none; color: var(--text-muted); cursor:pointer;">
+            <i class="ri-close-line" style="font-size: 1.2rem;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="message-bubble assistant">
+          Hello! I'm your AI Classification Assistant. Ask me anything about Supervised Learning, Random Forest, SVM, F1-Score, or Confusion Matrix!
+        </div>
+      </div>
+
+      <div style="padding: 0.5rem 0.8rem; display: flex; gap: 0.3rem; flex-wrap: wrap; background: rgba(255,255,255,0.02);">
+        <button style="font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-secondary); cursor: pointer;" onclick="window.aiAssistant.sendPrompt('Explain Supervised Learning')">Supervised Learning</button>
+        <button style="font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-secondary); cursor: pointer;" onclick="window.aiAssistant.sendPrompt('What is F1-Score?')">F1-Score</button>
+        <button style="font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-secondary); cursor: pointer;" onclick="window.aiAssistant.sendPrompt('Explain Random Forest')">Random Forest</button>
+      </div>
+
+      <div class="chat-input-bar">
+        <input type="text" id="chat-input" placeholder="Type a message...">
+        <button class="btn-primary" id="send-chat-btn" style="padding: 0.5rem 0.8rem;">
+          <i class="ri-send-plane-fill"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="ai-fab" id="ai-fab" title="Open AI Assistant">
+      <i class="ri-sparkling-fill"></i>
+    </button>
+  </div>
+
+  <!-- ==========================================================================
+     COMMAND PALETTE MODAL
+     ========================================================================== -->
+  <div class="modal-overlay" id="cmd-modal">
+    <div class="cmd-palette">
+      <div class="cmd-input-wrapper">
+        <i class="ri-search-line" style="color: var(--text-muted); font-size: 1.2rem;"></i>
+        <input type="text" id="cmd-input" placeholder="Type a command or section name...">
+      </div>
+      <div class="cmd-results" id="cmd-results">
+        <!-- Dynamically filled -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/particles.js"></script>
+  <script src="js/sound-engine.js"></script>
+  <script src="js/datasets.js"></script>
+  <script src="js/ml-engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/command-palette.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
