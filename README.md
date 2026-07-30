@@ -1,4 +1,4 @@
-# 🧠 AI Data Classification Using Supervised Learning
+# 🧠 AI-Data-Classification-Engineered-for-Precision
 
 <p align="center">
 
